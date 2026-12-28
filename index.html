@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOBODY ESPORTS — Official Download Page</title>
+  <meta name="description" content="Download NOBODY ESPORTS official Android tournament app. Light Blue & Orange theme with Firebase live sync, QR wallet, and in-app support." />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef3fa;
+      --border: #dbe4f0;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --orange: #f97316;
+      --orange-soft: #fff7ed;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --text: #0f172a;
+      --muted: #64748b;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* Topbar */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 13px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue), var(--orange));
+      color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 15px;
+    }
+    .brand span { color: var(--orange); }
+
+    .wrap { max-width: 780px; margin: 0 auto; padding: 26px 18px 60px; }
+
+    /* Download Hero Card */
+    .dl-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 55%, #fff7ed 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .app-icon-lg {
+      width: 88px; height: 88px; border-radius: 24px;
+      margin: 0 auto 14px;
+      background: linear-gradient(135deg, var(--blue), var(--orange));
+      color: #fff; font-size: 32px; font-weight: 900;
+      display: grid; place-items: center;
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.24);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--green-soft); color: var(--green); border: 1px solid #bbf7d0;
+      padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 900;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 30px; font-weight: 900; margin-bottom: 6px; }
+    h1 span { color: var(--orange); }
+    .sub { color: var(--muted); font-size: 14px; max-width: 540px; margin: 0 auto 18px; }
+
+    .meta-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      max-width: 520px; margin: 0 auto 22px;
+    }
+    .meta-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 11px 8px;
+    }
+    .meta-box small { display: block; font-size: 10px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .meta-box b { font-size: 14px; color: var(--text); }
+
+    .cta-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 14px; font-weight: 900; font-size: 14px;
+      text-decoration: none; border: none; cursor: pointer; transition: transform 0.12s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-orange { background: linear-gradient(90deg, var(--orange), #fb923c); color: #fff; box-shadow: 0 10px 24px rgba(249,115,22,0.28); }
+    .btn-blue { background: linear-gradient(90deg, var(--blue), #3b82f6); color: #fff; box-shadow: 0 10px 24px rgba(37,99,235,0.22); }
+    .btn-green { background: linear-gradient(90deg, var(--green), #22c55e); color: #fff; }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+    .status-note {
+      margin-top: 14px; font-size: 12px; color: var(--muted);
+    }
+
+    /* One-time Link Setup Box (removes itself completely after link is saved) */
+    .admin-box {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1.5px solid #93c5fd;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      text-align: left;
+    }
+    .admin-box h3 { font-size: 15px; font-weight: 800; color: var(--blue); margin-bottom: 6px; }
+    .admin-box label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin: 10px 0 4px; }
+    .admin-box input {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid #cbd5e1; background: #f8fafc; color: var(--text); font-size: 13px; outline: none;
+    }
+    .admin-box input:focus { border-color: var(--blue); background: #fff; }
+    .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+    /* Info Cards */
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+    .info-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px; box-shadow: var(--shadow);
+    }
+    .info-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 8px; }
+    .info-card ol, .info-card ul { padding-left: 18px; font-size: 13px; color: var(--muted); }
+    .info-card li { margin-bottom: 6px; }
+
+    footer { text-align: center; color: var(--muted); font-size: 12px; padding: 24px 16px 40px; }
+
+    @media (max-width: 640px) {
+      .meta-row, .grid2 { grid-template-columns: 1fr; }
+      h1 { font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">NE</div>
+        <div>NOBODY <span>ESPORTS</span></div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button id="setLinkTopBtn" type="button" class="btn btn-outline" style="padding:7px 12px; font-size:12px;" onclick="scrollToLinkBox()">⚙️ Set Link</button>
+        <a id="topAppBtn" href="./index.html" class="btn btn-blue" style="padding:8px 14px; font-size:12px;">Open Web App</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="dl-card">
+      <div class="app-icon-lg">NE</div>
+      <div class="pill">✓ LIGHT THEME EDITION • READY</div>
+      <h1>NOBODY <span>ESPORTS</span> App</h1>
+      <p class="sub">
+        Free Fire custom room tournaments, QR wallet lock, live Firebase sync, और in-app Customer Service — अब साफ़ Light Theme में।
+      </p>
+
+      <div class="meta-row">
+        <div class="meta-box"><small>Platform</small><b>Android (APK)</b></div>
+        <div class="meta-box"><small>Theme</small><b>Light Blue/Orange</b></div>
+        <div class="meta-box"><small>Sync</small><b>Firebase Live</b></div>
+      </div>
+
+      <div class="cta-row">
+        <a id="apkDownloadBtn" href="./nobody-esports.apk" download class="btn btn-orange">⬇️ Download APK</a>
+        <a id="webAppBtn" href="./index.html" class="btn btn-blue">🚀 Play in Browser</a>
+        <button type="button" class="btn btn-outline" onclick="copyPageLink()">📋 Copy Link</button>
+      </div>
+
+      <div class="status-note" id="dlStatus"></div>
+    </section>
+
+    <!-- ONE-TIME LINK SETUP BOX (AUTO-REMOVED ONCE SAVED) -->
+    <div id="adminLinkBox" class="admin-box" style="display:none;">
+      <h3>🔗 One-Time Link Setup</h3>
+      <p style="font-size:12px; color:var(--muted);">
+        यहाँ अपना नया <b>APK Download Link</b> और <b>Web App Link</b> डालकर <b>Save & Lock</b> दबाएँ। सेव होते ही यह लिंक वाला सिस्टम पेज से पूरी तरह हट जाएगा।
+      </p>
+      <label for="apkUrlInput">APK Download Link (Download बटन के लिए)</label>
+      <input id="apkUrlInput" type="url" placeholder="https://..." />
+
+      <label for="webUrlInput">Web App Link (Play in Browser / Open App बटन के लिए)</label>
+      <input id="webUrlInput" type="url" placeholder="./index.html या https://your-site.netlify.app" />
+
+      <div class="admin-actions">
+        <button type="button" class="btn btn-green" style="padding:10px 16px; font-size:13px;" onclick="saveAndRemoveLinkSystem()">💾 Save & Hide System</button>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="info-card">
+        <h3>📲 Install Steps</h3>
+        <ol>
+          <li><b>Download APK</b> बटन पर टैप करें।</li>
+          <li>फ़ाइल डाउनलोड होने के बाद उसे ओपन करें।</li>
+          <li>ज़रूरत पड़े तो <b>Install unknown apps</b> Allow करें।</li>
+          <li>ऐप खोलकर UID रजिस्टर करें और मैच जॉइन करें।</li>
+        </ol>
+      </div>
+      <div class="info-card">
+        <h3>✨ Key Features</h3>
+        <ul>
+          <li><b>Wallet Entry Lock:</b> बिना बैलेंस के पेड एंट्री नहीं।</li>
+          <li><b>QR & UPI Support:</b> Auto-QR या कस्टम QR।</li>
+          <li><b>In-App Support:</b> "Hi" और रिज़ल्ट सीधा DEV Panel में।</li>
+          <li><b>DEV Mode (PIN: 2026):</b> 5 taps on logo।</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    NOBODY ESPORTS · Official Download Page · Light Theme
+  </footer>
+
+  <script>
+    const DEFAULT_APK_URL = "./nobody-esports.apk";
+    const DEFAULT_WEB_URL = "./index.html";
+
+    function isLinkLocked() {
+      return localStorage.getItem("ne_dl_locked") === "1";
+    }
+
+    function applyLinksAndCleanup() {
+      const apkUrl = localStorage.getItem("ne_dl_apk_url") || DEFAULT_APK_URL;
+      const webUrl = localStorage.getItem("ne_dl_web_url") || DEFAULT_WEB_URL;
+
+      const apkBtn = document.getElementById("apkDownloadBtn");
+      const webBtn = document.getElementById("webAppBtn");
+      const topBtn = document.getElementById("topAppBtn");
+
+      if (apkBtn) {
+        apkBtn.href = apkUrl;
+        if (apkUrl.startsWith("http")) {
+          apkBtn.removeAttribute("download");
+          apkBtn.setAttribute("target", "_blank");
+        } else {
+          apkBtn.setAttribute("download", "");
+          apkBtn.removeAttribute("target");
+        }
+      }
+      if (webBtn) webBtn.href = webUrl;
+      if (topBtn) topBtn.href = webUrl;
+
+      const linkBox = document.getElementById("adminLinkBox");
+      const topSetBtn = document.getElementById("setLinkTopBtn");
+
+      if (isLinkLocked()) {
+        // लिंक सेव होने के बाद पूरा लिंक वाला सिस्टम पेज से हट जाएगा
+        if (linkBox) linkBox.remove();
+        if (topSetBtn) topSetBtn.remove();
+      } else {
+        if (linkBox) linkBox.style.display = "block";
+        const apkInput = document.getElementById("apkUrlInput");
+        const webInput = document.getElementById("webUrlInput");
+        if (apkInput && apkUrl !== DEFAULT_APK_URL) apkInput.value = apkUrl;
+        if (webInput && webUrl !== DEFAULT_WEB_URL) webInput.value = webUrl;
+      }
+    }
+
+    function scrollToLinkBox() {
+      const box = document.getElementById("adminLinkBox");
+      if (box) {
+        box.style.display = "block";
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function saveAndRemoveLinkSystem() {
+      const apk = (document.getElementById("apkUrlInput").value || "").trim();
+      const web = (document.getElementById("webUrlInput").value || "").trim();
+
+      if (!apk) {
+        alert("कृपया पहले APK Download Link डालें।");
+        return;
+      }
+
+      localStorage.setItem("ne_dl_apk_url", apk);
+      if (web) localStorage.setItem("ne_dl_web_url", web);
+      localStorage.setItem("ne_dl_locked", "1");
+
+      applyLinksAndCleanup();
+      const status = document.getElementById("dlStatus");
+      if (status) status.textContent = "✅ Link saved successfully!";
+      setTimeout(() => { if (status) status.textContent = ""; }, 2500);
+    }
+
+    function copyPageLink() {
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          const status = document.getElementById("dlStatus");
+          if (status) status.textContent = "✅ Link copied!";
+        });
+      }
+    }
+
+    applyLinksAndCleanup();
+  </script>
+</body>
+</html>

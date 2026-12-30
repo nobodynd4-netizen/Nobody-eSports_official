@@ -9,147 +9,412 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      background-color: #08080a;
+      background: radial-gradient(circle at top, #11192c 0%, #07090f 65%);
       color: #ffffff;
       min-height: 100vh;
       display: flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
       padding: 20px;
-      position: relative;
-      overflow: hidden;
     }
 
-    /* App Theme Glows (Orange & Electric Blue) */
-    .glow-orange {
-      position: fixed;
-      top: -120px;
-      left: -120px;
-      width: 360px;
-      height: 360px;
-      background: radial-gradient(circle, rgba(255, 106, 0, 0.25) 0%, transparent 70%);
-      filter: blur(55px);
-      pointer-events: none;
-    }
-
-    .glow-blue {
-      position: fixed;
-      bottom: -120px;
-      right: -120px;
-      width: 360px;
-      height: 360px;
-      background: radial-gradient(circle, rgba(0, 136, 255, 0.26) 0%, transparent 70%);
-      filter: blur(55px);
-      pointer-events: none;
-    }
-
-    .card {
-      position: relative;
-      z-index: 1;
+    .container {
       width: 100%;
-      max-width: 400px;
-      background: rgba(16, 18, 24, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 24px;
-      padding: 36px 26px;
+      max-width: 440px;
+      background: rgba(16, 22, 36, 0.85);
+      border: 1px solid rgba(255, 115, 0, 0.25);
+      border-radius: 20px;
+      padding: 28px 22px;
       text-align: center;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7), 0 0 25px rgba(0, 140, 255, 0.12);
+      backdrop-filter: blur(12px);
+      position: relative;
+    }
+
+    .customize-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .customize-btn:hover {
+      background: rgba(255, 115, 0, 0.2);
+      color: #fff;
     }
 
     .logo-wrap {
-      width: 118px;
-      height: 118px;
-      margin: 0 auto 20px;
-      border-radius: 24px;
+      width: 104px;
+      height: 104px;
+      margin: 12px auto 16px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #ff6a00, #0088ff);
       padding: 3px;
-      background: linear-gradient(135deg, #ff6a00 0%, #0088ff 100%);
-      box-shadow: 0 0 28px rgba(255, 106, 0, 0.3), 0 0 28px rgba(0, 136, 255, 0.25);
+      box-shadow: 0 0 25px rgba(255, 106, 0, 0.35);
     }
 
     .logo-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 21px;
-      background: #000000;
+      border-radius: 19px;
+      background: #0b0e14;
       display: block;
     }
 
-    h1 {
-      font-size: 26px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      margin-bottom: 10px;
-      background: linear-gradient(90deg, #ff8c00, #ffffff, #00d2ff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .logo-placeholder {
+      width: 100%;
+      height: 100%;
+      border-radius: 19px;
+      background: #0b0e14;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 32px;
+      font-weight: 800;
+      color: #ff7a00;
+      letter-spacing: 1px;
     }
 
-    .desc {
-      font-size: 14.5px;
-      color: #a8b0bf;
-      line-height: 1.6;
-      margin-bottom: 28px;
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      background: linear-gradient(90deg, #ff7a00, #00a2ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 162, 255, 0.14);
+      border: 1px solid rgba(0, 162, 255, 0.4);
+      color: #38bdf8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 6px;
+    }
+
+    .info-box span {
+      display: block;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .info-box strong {
+      font-size: 14px;
+      color: #f8fafc;
     }
 
     .download-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+      display: block;
       width: 100%;
-      padding: 16px 20px;
+      padding: 15px;
       border-radius: 14px;
-      text-decoration: none;
+      background: linear-gradient(90deg, #ff6a00, #ff8c00);
+      color: #fff;
       font-size: 16px;
       font-weight: 800;
-      color: #ffffff;
-      background: linear-gradient(90deg, #ff6a00 0%, #0088ff 100%);
-      box-shadow: 0 10px 28px rgba(255, 106, 0, 0.32), 0 4px 20px rgba(0, 136, 255, 0.35);
-      transition: transform 0.2s ease;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 25px rgba(255, 106, 0, 0.4);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .download-btn:active {
       transform: scale(0.97);
     }
 
-    .note {
-      margin-top: 14px;
+    .features {
+      margin-top: 22px;
+      text-align: left;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .features h3 {
+      font-size: 13px;
+      color: #ff9d42;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .features ul {
+      list-style: none;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.8;
+    }
+
+    .features li::before {
+      content: "⚡ ";
+      color: #38bdf8;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    /* Customize Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 390px;
+      background: #111827;
+      border: 1px solid rgba(255, 115, 0, 0.35);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: left;
+    }
+
+    .modal-box h2 {
+      font-size: 18px;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+
+    .modal-box label {
+      display: block;
       font-size: 12px;
-      color: #6b7280;
+      color: #94a3b8;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    .modal-box input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0b0e14;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .save-btn {
+      background: #0088ff;
+      color: #fff;
+    }
+
+    .close-btn {
+      background: #334155;
+      color: #e2e8f0;
     }
   </style>
 </head>
 <body>
-  <div class="glow-orange"></div>
-  <div class="glow-blue"></div>
 
-  <main class="card">
+  <div class="container">
+    <button class="customize-btn" onclick="openModal()">⚙️ Customize</button>
+
     <div class="logo-wrap">
-      <img src="logo.png" alt="NOBODY ESPORTS Logo" />
+      <img id="appLogo" src="" alt="App Logo" style="display:none;" />
+      <div id="logoPlaceholder" class="logo-placeholder">NE</div>
     </div>
 
-    <h1>NOBODY ESPORTS</h1>
-    <p class="desc">
-      Official app for Free Fire custom room tournaments.
-      Download now to join Solo, Duo &amp; Lone Wolf matches.
-    </p>
+    <h1 id="appName">NOBODY ESPORTS</h1>
+    <p class="tagline">Official Free Fire Custom Room Tournaments</p>
+    <div class="badge">NO KEY REQUIRED • DIRECT DOWNLOAD</div>
 
-    <a href="PASTE_YOUR_APK_LINK_HERE" class="download-btn" target="_blank" rel="noopener noreferrer">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-        <polyline points="7 10 12 15 17 10"></polyline>
-        <line x1="12" y1="15" x2="12" y2="3"></line>
-      </svg>
-      <span>Download App (APK)</span>
+    <div class="info-grid">
+      <div class="info-box">
+        <span>Version</span>
+        <strong id="appVersion">v1.0.0</strong>
+      </div>
+      <div class="info-box">
+        <span>Size</span>
+        <strong id="appSize">18 MB</strong>
+      </div>
+      <div class="info-box">
+        <span>Platform</span>
+        <strong>Android</strong>
+      </div>
+    </div>
+
+    <a id="downloadLink" href="#" class="download-btn" target="_blank">
+      ⬇️ DOWNLOAD APK NOW
     </a>
 
-    <p class="note">Android APK &bull; Direct &amp; Safe Download</p>
-  </main>
+    <div class="features">
+      <h3>Key Features</h3>
+      <ul>
+        <li>100% Direct Download (Without Any Key)</li>
+        <li>Solo, Duo & Lone Wolf Daily Tournaments</li>
+        <li>Live Top Players Ranking & Leaderboard</li>
+        <li>Fast My Matches & My Wallet Access</li>
+      </ul>
+    </div>
+
+    <p class="footer-note">Safe, fast & official build • NOBODY ESPORTS</p>
+  </div>
+
+  <!-- Customization Modal -->
+  <div id="customModal" class="modal">
+    <div class="modal-box">
+      <h2>Customize Download Page</h2>
+
+      <label>App Name</label>
+      <input type="text" id="inputName" placeholder="NOBODY ESPORTS" />
+
+      <label>Version</label>
+      <input type="text" id="inputVersion" placeholder="v1.0.0" />
+
+      <label>File Size</label>
+      <input type="text" id="inputSize" placeholder="18 MB" />
+
+      <label>APK Download Link (Paste Link)</label>
+      <input type="url" id="inputDownload" placeholder="https://..." />
+
+      <label>Upload Logo Image</label>
+      <input type="file" id="inputLogoFile" accept="image/*" />
+
+      <div class="modal-actions">
+        <button class="close-btn" onclick="closeModal()">Cancel</button>
+        <button class="save-btn" onclick="saveSettings()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Permanent default settings (yahan apna link aur logo URL daal sakte ho)
+    const DEFAULT_CONFIG = {
+      name: "NOBODY ESPORTS",
+      version: "v1.0.0",
+      size: "18 MB",
+      downloadUrl: "#",
+      logoData: ""
+    };
+
+    function loadSettings() {
+      const saved = JSON.parse(localStorage.getItem("nobody_esports_config")) || DEFAULT_CONFIG;
+      document.getElementById("appName").textContent = saved.name;
+      document.getElementById("appVersion").textContent = saved.version;
+      document.getElementById("appSize").textContent = saved.size;
+      document.getElementById("downloadLink").href = saved.downloadUrl || "#";
+
+      const logoImg = document.getElementById("appLogo");
+      const placeholder = document.getElementById("logoPlaceholder");
+      if (saved.logoData) {
+        logoImg.src = saved.logoData;
+        logoImg.style.display = "block";
+        placeholder.style.display = "none";
+      } else {
+        logoImg.style.display = "none";
+        placeholder.style.display = "flex";
+      }
+    }
+
+    function openModal() {
+      const saved = JSON.parse(localStorage.getItem("nobody_esports_config")) || DEFAULT_CONFIG;
+      document.getElementById("inputName").value = saved.name;
+      document.getElementById("inputVersion").value = saved.version;
+      document.getElementById("inputSize").value = saved.size;
+      document.getElementById("inputDownload").value = saved.downloadUrl === "#" ? "" : saved.downloadUrl;
+      document.getElementById("customModal").classList.add("active");
+    }
+
+    function closeModal() {
+      document.getElementById("customModal").classList.remove("active");
+    }
+
+    function saveSettings() {
+      const saved = JSON.parse(localStorage.getItem("nobody_esports_config")) || DEFAULT_CONFIG;
+      const newConfig = {
+        name: document.getElementById("inputName").value || DEFAULT_CONFIG.name,
+        version: document.getElementById("inputVersion").value || DEFAULT_CONFIG.version,
+        size: document.getElementById("inputSize").value || DEFAULT_CONFIG.size,
+        downloadUrl: document.getElementById("inputDownload").value || "#",
+        logoData: saved.logoData || ""
+      };
+
+      const fileInput = document.getElementById("inputLogoFile");
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          newConfig.logoData = e.target.result;
+          localStorage.setItem("nobody_esports_config", JSON.stringify(newConfig));
+          loadSettings();
+          closeModal();
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        localStorage.setItem("nobody_esports_config", JSON.stringify(newConfig));
+        loadSettings();
+        closeModal();
+      }
+    }
+
+    loadSettings();
+  </script>
 </body>
 </html>
